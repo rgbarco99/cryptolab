@@ -1,11 +1,11 @@
 # CryptoLab
 
-Laboratorio visual de criptografía: cifra, descifra e **intenta romper** once cifrados y codificaciones, desde César hasta RSA, viendo qué pasa por dentro.
+Laboratorio visual de criptografía: cifra, descifra e **intenta romper** doce cifrados y codificaciones, desde César hasta RSA, viendo qué pasa por dentro.
 
 Cada cifrado tiene tres partes:
 
 1. **¿Cómo funciona?** Una explicación breve con su historia.
-2. **Visualización propia.** Por ejemplo, los rotores de Enigma y el recorrido de la señal, los bytes de sal, IV y etiqueta de AES o los 6 bits de cada símbolo de Base64.
+2. **Visualización propia.** Por ejemplo, los rotores de Enigma y el recorrido de la señal, los bytes de sal, IV y etiqueta de AES o los 6 bits de cada símbolo de Base64 o los bits de UTF-8 en binario.
 3. **Consola de ataque.** Un ataque real, adaptado a cada cifrado, que se ejecuta en tu navegador.
 
 | Cifrado | Ataque | Qué enseña |
@@ -18,7 +18,7 @@ Cada cifrado tiene tres partes:
 | One-time pad | Muestra que *cualquier* mensaje es posible | Secreto perfecto de Shannon |
 | RSA (juguete) | Factorización con rho de Pollard | Por qué n debe tener 2048 bits |
 | SHA-256 | Diccionario de huellas | Por qué las contraseñas se guardan con sal y bcrypt/Argon2 |
-| Base64, Morse, Hex | Decodificación directa | Codificar no es cifrar |
+| Base64, Morse, Hex, Binario | Decodificación directa | Codificar no es cifrar |
 
 ## Estructura
 

@@ -283,6 +283,13 @@ const hexdec = s => {
   if (clean.length % 2) throw new Error('hex impar');
   return utf8d.decode(Uint8Array.from(clean.match(/../g) || [], h => parseInt(h, 16)));
 };
+const binenc = s => [...utf8.encode(s)].map(b => b.toString(2).padStart(8, '0')).join(' ');
+const bindec = s => {
+  if (/[^01\s]/.test(s)) throw new Error('solo se admiten 0 y 1');
+  const clean = s.replace(/\s+/g, '');
+  if (clean.length % 8) throw new Error('los bits deben ir de 8 en 8');
+  return utf8d.decode(Uint8Array.from(clean.match(/.{8}/g) || [], b => parseInt(b, 2)));
+};
 const MORSE = {
   A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---', K: '-.-',
   L: '.-..', M: '--', N: '-.', 'Ñ': '--.--', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-',
@@ -487,7 +494,7 @@ if (typeof module !== 'undefined') {
     ALPHA_26, ALPHA_27, alpha, setEnye, mapLetters, lettersOf, caesar, atbash, vigKey, vigenere,
     spanishScore, indexOfCoincidence, kasiski, keyLengthScores, guessKeyLength, solveColumn, crackVigenere,
     ROTORS, REFLECTOR_B, ROTOR_ORDERS, bombeScan, parsePlugboard, makeEnigma, enigma, randomLetters, otp, otpKeyFor,
-    b64enc, b64dec, hexenc, hexdec, morseenc, morsedec, deaccent, toHex,
+    b64enc, b64dec, hexenc, hexdec, binenc, bindec, morseenc, morsedec, deaccent, toHex,
     PBKDF2_ITER, aesEncrypt, aesDecrypt, aesParse, sha256, bitDiff,
     modPow, modInv, gcd, bitLen, isPrime, randomPrime, rsaKeys, rsaGenerate, rsaBlockBytes, rsaEncrypt, rsaDecrypt,
     pollardRho, COMMON_PASSWORDS, mutations,

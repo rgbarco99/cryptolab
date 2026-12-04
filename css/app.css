@@ -335,6 +335,11 @@ textarea:focus { outline: none; }
 .hexchar { display: grid; justify-items: center; padding: 0.3rem 0.45rem; border-radius: 8px; background: var(--card-2); font-family: var(--font-m); }
 .hexchar b { font-size: 1.05rem; } .hexchar span { font-size: 0.72rem; color: var(--text-2); }
 .hexchar.multi { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.binchar > span { display: flex; gap: 6px; }
+.bin-byte { display: grid; justify-items: center; }
+.bin-byte .bits { white-space: nowrap; letter-spacing: 0.04em; }
+.bin-byte .pre { font-style: normal; color: var(--accent); font-weight: 600; }
+.bin-byte small { font-size: 0.62rem; color: var(--muted); letter-spacing: 0; }
 
 /* ── Visual: Morse ──────────────────────────────────── */
 .morse-head { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; flex-wrap: wrap; }

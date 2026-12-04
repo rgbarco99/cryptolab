@@ -19,7 +19,7 @@ const GROUPS = [
   { id: 'modernos',  name: 'Modernos',       icon: '🛡️', color: '#7c6fff', ciphers: ['aes', 'otp'] },
   { id: 'asim',      name: 'Asimétricos',    icon: '🗝️', color: '#0aa5c0', ciphers: ['rsa'] },
   { id: 'huellas',   name: 'Huellas',        icon: '🧬', color: '#e5588a', ciphers: ['sha256'] },
-  { id: 'codif',     name: 'Codificaciones', icon: '🔣', color: '#22a876', ciphers: ['base64', 'morse', 'hex'] },
+  { id: 'codif',     name: 'Codificaciones', icon: '🔣', color: '#22a876', ciphers: ['base64', 'morse', 'hex', 'binario'] },
 ];
 
 const CIPHERS = {
@@ -126,6 +126,15 @@ const CIPHERS = {
     enc: t => hexenc(t), dec: t => hexdec(t),
     how: `<p>Cada byte (0-255) se escribe con dos símbolos de 0-9 y a-f. Es como ven el texto los programas.</p>
           <p class="fact">💡 Fíjate en la «ñ» o en las tildes: ocupan dos bytes en UTF-8. Un emoji, cuatro.</p>`,
+  },
+  binario: {
+    name: 'Binario', era: 'Codificación', strength: 0, strengthText: 'Ninguna: no es un cifrado',
+    tagline: 'Los bytes de tu texto tal como los guarda el ordenador: ceros y unos.',
+    key: null, crack: 'decode',
+    enc: t => binenc(t), dec: t => bindec(t),
+    how: `<p>Cada byte son 8 bits. Cada bit vale el doble que el de su derecha: 128, 64, 32, 16, 8, 4, 2 y 1. La «A» es 65 = 64 + 1 → <code>01000001</code>.</p>
+          <p>Es la misma información que el hexadecimal, pero cuatro veces más larga: cada símbolo hex resume 4 bits.</p>
+          <p class="fact">💡 En UTF-8, los primeros bits de cada byte dicen cuántos bytes ocupa el carácter: <code>0</code> = 1 byte, <code>110</code> = 2, <code>1110</code> = 3, <code>11110</code> = 4, y <code>10</code> marca un byte de continuación (resaltados).</p>`,
   },
 };
 
@@ -485,6 +494,20 @@ const VISUALS = {
       return `<div class="hexchar${b.length > 1 ? ' multi' : ''}"><b>${ch === ' ' ? '␣' : escH(ch)}</b><span>${b.map(x => x.toString(16).padStart(2, '0')).join(' ')}</span></div>`;
     }).join('')}</div>
       <p class="visual-caption">Las letras sin tilde ocupan 1 byte; «ñ» y las vocales con tilde, 2; un emoji, 4 (resaltados).</p>`;
+  },
+  binario: () => {
+    const src = (state.mode === 'enc' ? $('input').value : $('output').value) || 'Año 🔐';
+    const chars = [...src].slice(0, 16);
+    const byteHtml = (b, i) => {
+      const bits = b.toString(2).padStart(8, '0');
+      const n = i === 0 ? (bits.startsWith('0') ? 1 : bits.indexOf('0') + 1) : 2;  // prefijo UTF-8
+      return `<span class="bin-byte"><span class="bits"><i class="pre">${bits.slice(0, n)}</i>${bits.slice(n)}</span><small>${b}</small></span>`;
+    };
+    return `<div class="hexchars">${chars.map(ch => {
+      const b = [...utf8.encode(ch)];
+      return `<div class="hexchar binchar${b.length > 1 ? ' multi' : ''}"><b>${ch === ' ' ? '␣' : escH(ch)}</b><span>${b.map(byteHtml).join('')}</span></div>`;
+    }).join('')}</div>
+      <p class="visual-caption">Debajo de cada byte, su valor en decimal. Los bits resaltados son la marca de UTF-8: dicen cuántos bytes forman el carácter.</p>`;
   },
   morse: () => {
     const code = state.mode === 'enc' ? morseenc($('input').value) : $('input').value.trim();

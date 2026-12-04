@@ -77,11 +77,17 @@ test('One-time pad: existe una clave para cualquier mensaje falso', () => {
   assert.equal(C.otp(ct, fake, -1), 'HUIDYA');
 });
 
-test('Codificaciones: Base64, hex y Morse', () => {
+test('Codificaciones: Base64, hex, binario y Morse', () => {
   assert.equal(C.b64enc('España'), 'RXNwYcOxYQ==');
   assert.equal(C.b64dec('RXNwYcOxYQ=='), 'España');
   assert.equal(C.hexenc('ñ'), 'c3 b1');
   assert.equal(C.hexdec('c3b1'), 'ñ');
+  assert.equal(C.binenc('A'), '01000001');
+  assert.equal(C.binenc('ñ'), '11000011 10110001');
+  assert.equal(C.bindec('0100000101000010'), 'AB');
+  assert.equal(C.bindec(C.binenc('Año 🔐')), 'Año 🔐');
+  assert.throws(() => C.bindec('0102'));
+  assert.throws(() => C.bindec('0101'));
   assert.equal(C.morseenc('SOS ñ'), '... --- ... / --.--');
   assert.equal(C.morsedec('... --- ...'), 'SOS');
 });
